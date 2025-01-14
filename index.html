@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio VaR Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Portfolio VaR Lab</h1>
+    <p>Monte Carlo risk engine for portfolio stress testing and frontier exploration.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Portfolio Weights</h2>
+      <label>Tech (%)
+        <input id="wTech" type="range" min="0" max="100" value="45" />
+      </label>
+      <label>Bonds (%)
+        <input id="wBond" type="range" min="0" max="100" value="30" />
+      </label>
+      <label>Commodities (%)
+        <input id="wCmd" type="range" min="0" max="100" value="25" />
+      </label>
+      <label>Simulations
+        <input id="sims" type="number" value="2500" min="500" step="500" />
+      </label>
+      <div class="actions">
+        <button id="run">Run Risk Engine</button>
+        <button id="frontier">Generate Frontier</button>
+      </div>
+      <article class="metrics">
+        <p>Expected Return: <strong id="exp">0%</strong></p>
+        <p>Volatility: <strong id="vol">0%</strong></p>
+        <p>VaR (95%): <strong id="var95">0%</strong></p>
+        <p>CVaR (95%): <strong id="cvar95">0%</strong></p>
+      </article>
+    </section>
+
+    <section class="panel charts">
+      <h2>Return Distribution</h2>
+      <canvas id="hist" width="760" height="260"></canvas>
+      <h2>Efficient Frontier</h2>
+      <canvas id="frontierCanvas" width="760" height="260"></canvas>
+    </section>
+
+    <section class="panel commentary">
+      <h2>Risk Commentary</h2>
+      <ul id="notes"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
