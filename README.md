@@ -10,3 +10,5 @@ A quant-style frontend project that simulates portfolio return distributions wit
 
 ## Run
 Open `index.html` in a modern browser.
+
+Review burst seed PR (2026-02-27).
